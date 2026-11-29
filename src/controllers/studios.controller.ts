@@ -65,7 +65,7 @@ export const getStudioById = async (req: Request, res: Response) => {
 export const deleteStudio = async (req: Request, res: Response) => {
 	const studioCollection = await getCollection("studio");
 	const id = req.params.id;
-	const { id: ownerId } = req.payload;
+	const { email } = req.payload;
 	if (typeof id !== "string" || !ObjectId.isValid(id)) {
 		throw new HttpError(400, "Invalid studio id.");
 	}
@@ -75,7 +75,7 @@ export const deleteStudio = async (req: Request, res: Response) => {
 	if (!studio) {
 		throw new HttpError(404, "Studio not found.");
 	}
-	if (String(studio.ownerId) !== String(ownerId)) {
+	if (String(studio.ownerEmail) !== String(email)) {
 		throw new HttpError(403, "You do not have permission to delete this studio.");
 	}
 
