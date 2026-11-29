@@ -37,6 +37,7 @@ const errorHandler: ErrorRequestHandler = (error: unknown, req, res, _next) => {
 	}
 
 	console.error("[ERROR] ", {
+		error,
 		parseError,
 		knownError,
 		status,
