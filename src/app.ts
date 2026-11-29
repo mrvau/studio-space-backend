@@ -36,6 +36,13 @@ const errorHandler: ErrorRequestHandler = (error: unknown, req, res, _next) => {
 		});
 	}
 
+	console.error("[ERROR] ", {
+		parseError,
+		knownError,
+		status,
+		message,
+	});
+
 	return res.status(status).json({ success: false, message, data: null });
 };
 
