@@ -105,7 +105,7 @@ export const updateStudio = async (req: Request, res: Response) => {
 	if (!studio) {
 		throw new HttpError(404, "Studio not found.");
 	}
-	if (String(studio.ownerId) !== String(ownerId)) {
+	if (String(studio.ownerEmail) !== String(email)) {
 		throw new HttpError(403, "You do not have permission to update this studio.");
 	}
 
