@@ -1,22 +1,29 @@
 import { Db, MongoClient } from "mongodb";
 
 let db: Db | null = null;
+let connectionPromise: Promise<Db> | null = null;
 
 export const connectDB = async () => {
-	const client = new MongoClient(process.env.MONGODB_URI as string);
-	try {
-		await client.connect();
-		db = client.db("studio-space-db");
-		console.log("Successfully connected to MongoDB.");
+	if (db) return db;
 
-		return client;
-	} catch (error) {
-		await client.close().catch(() => undefined);
-		throw error;
+	if (!connectionPromise) {
+		const client = new MongoClient(process.env.MONGODB_URI as string);
+		connectionPromise = client
+			.connect()
+			.then((connectedClient) => {
+				db = connectedClient.db("studio-space-db");
+				console.log("Successfully connected to MongoDB.");
+
+				return db;
+			})
+			.catch(async (error: unknown) => {
+				connectionPromise = null;
+				await client.close().catch(() => undefined);
+				throw error;
+			});
 	}
+
+	return connectionPromise;
 };
 
-export const getCollection = (name: string) => {
-	if (!db) throw new Error("Database is not initialized. Call connectDB first.");
-	return db.collection(name);
-};
+export const getCollection = async (name: string) => (await connectDB()).collection(name);

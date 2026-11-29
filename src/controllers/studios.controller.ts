@@ -4,7 +4,7 @@ import { getCollection } from "../db/db.js";
 import { HttpError } from "../errors/http-error.js";
 
 export const getAllStudios = async (req: Request, res: Response) => {
-	const studioCollection = getCollection("studio");
+	const studioCollection = await getCollection("studio");
 	const { category } = req.query;
 	const query = category ? { category: String(category) } : {};
 	const studios = await studioCollection.find(query).toArray();
@@ -13,7 +13,7 @@ export const getAllStudios = async (req: Request, res: Response) => {
 };
 
 export const getFeaturedStudios = async (_req: Request, res: Response) => {
-	const studioCollection = getCollection("studio");
+	const studioCollection = await getCollection("studio");
 	const studios = await studioCollection.find({}).sort({ averageRating: -1 }).limit(6).toArray();
 
 	return res
@@ -22,7 +22,7 @@ export const getFeaturedStudios = async (_req: Request, res: Response) => {
 };
 
 export const getUserListedStudios = async (req: Request, res: Response) => {
-	const studioCollection = getCollection("studio");
+	const studioCollection = await getCollection("studio");
 	const { email } = req.payload;
 	const userListedStudios = await studioCollection.find({ ownerEmail: email }).toArray();
 
@@ -32,7 +32,7 @@ export const getUserListedStudios = async (req: Request, res: Response) => {
 };
 
 export const createNewStudio = async (req: Request, res: Response) => {
-	const studioCollection = getCollection("studio");
+	const studioCollection = await getCollection("studio");
 	const studioData = req.body;
 	const { id, name, email } = req.payload;
 	const newStudio = await studioCollection.insertOne({
@@ -46,7 +46,7 @@ export const createNewStudio = async (req: Request, res: Response) => {
 };
 
 export const getStudioById = async (req: Request, res: Response) => {
-	const studioCollection = getCollection("studio");
+	const studioCollection = await getCollection("studio");
 	const id = req.params.id;
 	if (typeof id !== "string" || !ObjectId.isValid(id)) {
 		throw new HttpError(400, "Invalid studio id.");
@@ -63,7 +63,7 @@ export const getStudioById = async (req: Request, res: Response) => {
 };
 
 export const deleteStudio = async (req: Request, res: Response) => {
-	const studioCollection = getCollection("studio");
+	const studioCollection = await getCollection("studio");
 	const id = req.params.id;
 	const { id: ownerId } = req.payload;
 	if (typeof id !== "string" || !ObjectId.isValid(id)) {
@@ -92,7 +92,7 @@ export const deleteStudio = async (req: Request, res: Response) => {
 };
 
 export const updateStudio = async (req: Request, res: Response) => {
-	const studioCollection = getCollection("studio");
+	const studioCollection = await getCollection("studio");
 	const id = req.params.id;
 	const data = req.body;
 	const { name, email, id: ownerId } = req.payload;

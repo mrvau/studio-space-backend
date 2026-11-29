@@ -4,7 +4,7 @@ import { getCollection } from "../db/db.js";
 import { HttpError } from "../errors/http-error.js";
 
 export const getAllBookings = async (req: Request, res: Response) => {
-	const bookingCollection = getCollection("booking");
+	const bookingCollection = await getCollection("booking");
 	const { email: userEmail } = req.payload;
 	const allBookings = await bookingCollection.find({ userEmail }).toArray();
 
@@ -14,7 +14,7 @@ export const getAllBookings = async (req: Request, res: Response) => {
 };
 
 export const createNewBooking = async (req: Request, res: Response) => {
-	const bookingCollection = getCollection("booking");
+	const bookingCollection = await getCollection("booking");
 	const bookingData = req.body;
 	const { name, email, id: userId } = req.payload;
 
@@ -39,7 +39,7 @@ export const createNewBooking = async (req: Request, res: Response) => {
 };
 
 export const cancelBooking = async (req: Request, res: Response) => {
-	const bookingCollection = getCollection("booking");
+	const bookingCollection = await getCollection("booking");
 	const id = req.params.id;
 	const { status } = req.body;
 	const { email: userEmail } = req.payload;

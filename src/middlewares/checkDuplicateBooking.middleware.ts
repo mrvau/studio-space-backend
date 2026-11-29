@@ -8,7 +8,7 @@ const convertToMinutes = (timeStr: string) => {
 };
 
 export const checkDuplicateBooking = async (req: Request, res: Response, next: NextFunction) => {
-	const bookingCollection = getCollection("booking");
+	const bookingCollection = await getCollection("booking");
 
 	const bookingData = req.body;
 
